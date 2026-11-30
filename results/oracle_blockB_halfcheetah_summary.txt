@@ -1,0 +1,28 @@
+block B, seeds [6, 7, 8, 9, 10], points [50]
+per seed (delta = run - source Adam; dip = 16 iters after switch minus source 10 before)
+  point seed run             score     delta  vs reset       dip
+     50    6 muon           1613.1     158.3     150.2      31.0
+     50    6 lion           1480.8      26.0      17.9      30.5
+     50    6 adam_reset     1462.9       8.1       0.0      16.9
+     50    6 adam_carry     1454.8       0.0      -8.1      20.7
+     50    7 muon           3920.1     466.6     436.3     197.7
+     50    7 lion           3673.3     219.9     189.5     123.3
+     50    7 adam_reset     3483.8      30.4       0.0     131.7
+     50    8 muon           1582.9     109.3     121.5      24.2
+     50    8 lion           1567.3      93.7     105.9       6.0
+     50    8 adam_reset     1461.4     -12.2       0.0      12.3
+     50    9 muon           1244.1    -111.8     -96.6      28.2
+     50    9 lion           1434.4      78.5      93.7      25.1
+     50    9 adam_reset     1340.7     -15.2       0.0      22.4
+     50   10 muon           1429.4     124.0     123.8      33.5
+     50   10 lion           1423.2     117.8     117.6      23.6
+     50   10 adam_reset     1305.6       0.1       0.0      22.4
+
+confirmation at 50% (muon primary, lion secondary and exploratory)
+  target      positive mean delta               95% CI  mean vs reset  result
+  muon           4/5        149.3       [-10.6, 329.6]          147.0  not confirmed
+  lion           5/5        107.2        [57.5, 166.4]          104.9  confirmed (exploratory)
+  adam_reset     3/5          2.3        [-10.9, 17.4]            0.0  control
+  rule: Delta > 0 on all 5 seeds (one-sided exact sign test p = 1/32 = 0.031)
+
+written results\oracle_blockB_halfcheetah.csv
