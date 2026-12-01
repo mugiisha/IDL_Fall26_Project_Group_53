@@ -1,0 +1,13 @@
+rq2 held-out analysis (frozen), rule from commit 4936242: signals/update_norm < 0.520434
+  seed      rule    source  rule run    delta fixed 50%  delta50  rule-50
+     6       30%    1454.8    1590.1   +135.4    1613.1   +158.3    -22.9
+     7       30%    3453.4    3424.2    -29.2    3920.1   +466.6   -495.9
+     8       30%    1473.6    1551.3    +77.7    1582.9   +109.3    -31.6
+     9       30%    1355.9    1433.9    +78.0    1244.1   -111.8   +189.8
+    10       30%    1305.5    1450.9   +145.4    1429.4   +124.0    +21.5
+
+chosen points: 30%: 5
+  the rule picked the same point on every seed: it behaves like a fixed schedule
+primary: rule delta vs adam > 0 on 4/5 seeds, mean +81.5 -> not confirmed
+secondary: rule minus fixed 50% > 0 on 2/5 seeds, mean -67.8 -> not distinguishable
+not confirmed is not evidence of equivalence; this design cannot test equivalence.
